@@ -1,6 +1,6 @@
 services:
   tinyasr-service:
-    image: tinyasr-service:latest
+    image: ghcr.io/doge2mars/tinyasr-service:latest
     build: .
     container_name: tinyasr-service
     restart: always

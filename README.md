@@ -28,8 +28,10 @@ cd tinyasr-service
 # 2. Configure environment (optional)
 cp .env.example .env
 
-# 3. Build and start
-docker compose up -d --build
+# 3. Pull pre-built image from GHCR and start
+docker compose pull && docker compose up -d
+# Or build locally as a fallback:
+#   docker compose up -d --build
 ```
 
 Open `http://localhost:8891/` in your browser or check health:
@@ -45,6 +47,15 @@ curl http://localhost:8891/health
 ### `GET /`
 
 Built-in Web test bench with two modes: live WebSocket streaming (default) and whole-utterance recording, plus audio file upload and hotword input.
+
+### Built-in Icons & Favicons
+
+Public (unauthenticated) static assets for browser tabs and self-hosted navigation dashboards (`Cache-Control: public, max-age=86400`):
+
+- `GET /favicon.ico` (`image/x-icon`)
+- `GET /favicon.svg` (`image/svg+xml`)
+- `GET /icon.png` / `GET /logo.png` (`image/png`, 192×192)
+- `GET /apple-touch-icon.png` (`image/png`, 180×180)
 
 ### `GET /health`
 

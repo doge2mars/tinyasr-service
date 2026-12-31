@@ -4,12 +4,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends git ca-certific
 
 WORKDIR /src
 COPY Cargo.toml ./
-COPY src ./src
 
 ENV RUSTFLAGS="-C target-cpu=x86-64-v3"
-RUN cargo build --release
+RUN mkdir -p src && echo 'fn main() {}' > src/main.rs && cargo build --release && rm -rf src target/release/tinyasr-service target/release/deps/tinyasr_service*
+
+COPY src ./src
+RUN touch src/main.rs && cargo build --release
 
 FROM debian:bookworm-slim
+
+LABEL org.opencontainers.image.source="https://github.com/doge2mars/tinyasr-service" \
+      org.opencontainers.image.description="Lightweight offline multilingual ASR microservice (HTTP + WebSocket streaming)" \
+      org.opencontainers.image.licenses="Apache-2.0"
 
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates curl && rm -rf /var/lib/apt/lists/*
 
