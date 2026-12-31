@@ -1,0 +1,22 @@
+services:
+  tinyasr-service:
+    image: tinyasr-service:latest
+    build: .
+    container_name: tinyasr-service
+    restart: always
+    ports:
+      - "${ASR_PORT:-8891}:8891"
+    environment:
+      - ASR_HOST=0.0.0.0
+      - ASR_PORT=8891
+      - ASR_MODELS_DIR=/app/models
+      - ASR_ZH_MODEL=zh.tzf
+      - ASR_EN_MODEL=en-es-it-pt.tzf
+      - ASR_VAD_MODEL=silero_vad.onnx
+      - ASR_THREADS=${ASR_THREADS:-4}
+      - ASR_MAX_CONCURRENCY=${ASR_MAX_CONCURRENCY:-2}
+      - ASR_API_TOKEN=${ASR_API_TOKEN:-}
+      - ASR_MAX_AUDIO_SECONDS=${ASR_MAX_AUDIO_SECONDS:-180}
+      - ASR_MAX_UPLOAD_MB=${ASR_MAX_UPLOAD_MB:-25}
+    volumes:
+      - ./models:/app/models:ro

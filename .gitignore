@@ -1,0 +1,8 @@
+/target/
+/models/
+.env
+.env.local
+.DS_Store
+*.tar
+*.tar.gz
+*.log
