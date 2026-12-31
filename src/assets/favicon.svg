@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="TinyASR">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="25%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="dotGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#bg)"/>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#glow)"/>
+  <rect x="4" y="4" width="248" height="248" rx="52" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4"/>
+
+  <!-- Left & right acoustic soundwave bars -->
+  <line x1="34" y1="106" x2="34" y2="128" stroke="#c7d2fe" stroke-opacity="0.78" stroke-width="12" stroke-linecap="round"/>
+  <line x1="58" y1="92" x2="58" y2="142" stroke="#c7d2fe" stroke-opacity="0.95" stroke-width="12" stroke-linecap="round"/>
+  <line x1="198" y1="92" x2="198" y2="142" stroke="#c7d2fe" stroke-opacity="0.95" stroke-width="12" stroke-linecap="round"/>
+  <line x1="222" y1="106" x2="222" y2="128" stroke="#c7d2fe" stroke-opacity="0.78" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Microphone capsule -->
+  <rect x="102" y="50" width="52" height="90" rx="26" fill="#ffffff"/>
+
+  <!-- Microphone cradle U-arc -->
+  <path d="M 84 114 A 44 44 0 0 0 172 114" fill="none" stroke="#f1f5f9" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Stand stem & base -->
+  <line x1="128" y1="158" x2="128" y2="194" stroke="#f1f5f9" stroke-width="14" stroke-linecap="round"/>
+  <line x1="96" y1="198" x2="160" y2="198" stroke="#f1f5f9" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Live streaming indicator dot -->
+  <circle cx="204" cy="52" r="20" fill="#34d399" fill-opacity="0.26"/>
+  <circle cx="204" cy="52" r="11" fill="#34d399" filter="url(#dotGlow)"/>
+</svg>

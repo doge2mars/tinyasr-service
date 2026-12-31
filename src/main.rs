@@ -4,7 +4,7 @@ use axum::{
         DefaultBodyLimit, Multipart, Query, State,
         ws::{Message, WebSocket, WebSocketUpgrade},
     },
-    http::{HeaderMap, StatusCode},
+    http::{HeaderMap, StatusCode, header},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
 };
@@ -30,12 +30,22 @@ use tokio::{
     time::timeout,
 };
 
-const INDEX_HTML: &str = r#"<!doctype html>
+const FAVICON_ICO: &[u8] = include_bytes!("assets/favicon.ico");
+const FAVICON_SVG: &[u8] = include_bytes!("assets/favicon.svg");
+const ICON_PNG: &[u8] = include_bytes!("assets/icon-192.png");
+const APPLE_TOUCH_ICON_PNG: &[u8] = include_bytes!("assets/apple-touch-icon.png");
+
+const INDEX_HTML: &str = r##"<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>TinyASR 语音识别测试台</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1020">
 <style>
   :root{--bg:#0b1020;--card:#131b31;--line:rgba(148,163,184,.2);--text:#eef2ff;--muted:#94a3b8;--pri:#6366f1;--ok:#10b981;--warn:#f59e0b;--err:#ef4444;}
   *{box-sizing:border-box}
@@ -756,7 +766,7 @@ loadHealth();
 </script>
 </body>
 </html>
-"#;
+"##;
 
 struct LoadedPack {
     models: Models,
@@ -1603,6 +1613,18 @@ fn load_pack(
     }
 }
 
+fn static_asset(content_type: &'static str, body: &'static [u8]) -> Response {
+    (
+        StatusCode::OK,
+        [
+            (header::CONTENT_TYPE, content_type),
+            (header::CACHE_CONTROL, "public, max-age=86400"),
+        ],
+        body,
+    )
+        .into_response()
+}
+
 #[tokio::main]
 async fn main() {
     let host = env_str("ASR_HOST", "0.0.0.0");
@@ -1670,6 +1692,11 @@ async fn main() {
 
     let app = Router::new()
         .route("/", get(index_handler))
+        .route("/favicon.ico", get(|| async { static_asset("image/x-icon", FAVICON_ICO) }))
+        .route("/favicon.svg", get(|| async { static_asset("image/svg+xml; charset=utf-8", FAVICON_SVG) }))
+        .route("/icon.png", get(|| async { static_asset("image/png", ICON_PNG) }))
+        .route("/logo.png", get(|| async { static_asset("image/png", ICON_PNG) }))
+        .route("/apple-touch-icon.png", get(|| async { static_asset("image/png", APPLE_TOUCH_ICON_PNG) }))
         .route("/health", get(health_handler))
         .route("/transcribe", post(transcribe_handler))
         .route("/ws/transcribe", get(ws_transcribe_handler))
